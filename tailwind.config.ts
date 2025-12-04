@@ -72,6 +72,7 @@ export default {
         },
         primary: {
           25: '#F6F9FE',
+          300: '#6936F2',
           500: '#7F51F9',
           600: '#6936F2',
         },
@@ -95,5 +96,3 @@ export default {
   },
   plugins: [customTextPlugin],
 } satisfies Config;
-
-
