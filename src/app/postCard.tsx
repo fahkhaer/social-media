@@ -2,26 +2,13 @@ import { Avatar, AvatarImage, AvatarFallback } from '@radix-ui/react-avatar';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
+import User from '../components/ui/user';
 
-function postCard() {
+function PostCard() {
   return (
     <div className='space-y-3 md:w-[600px]'>
       {/* user */}
-      <div className='flex h-16 items-center gap-3'>
-        <Link href='/user' className='flex items-center gap-3'>
-          <Avatar>
-            <AvatarImage
-              className='h-16 rounded-full'
-              src='https://github.com/shadcn.png'
-            />
-            <AvatarFallback>CN</AvatarFallback>
-          </Avatar>
-          <div>
-            <p className='text-md-bold'>John Doe</p>
-            <p className='text-sm-regular text-neutral-400'>1 Minutes Ago</p>
-          </div>
-        </Link>
-      </div>
+      <User className='h-16' />
       {/* image */}
       <Image
         src='/images/images.png'
@@ -82,4 +69,4 @@ function postCard() {
   );
 }
 
-export default postCard;
+export default PostCard;
