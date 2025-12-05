@@ -65,9 +65,7 @@ function Login() {
               name='email'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className='text-sm-bold leading-7'>
-                    Email
-                  </FormLabel>
+                  <FormLabel className='text-sm-bold'>Email</FormLabel>
                   <FormControl>
                     <Input
                       placeholder='Enter your email'
@@ -86,9 +84,7 @@ function Login() {
               name='password'
               render={({ field }) => (
                 <FormItem className=''>
-                  <FormLabel className='text-sm-bold leading-7'>
-                    Password
-                  </FormLabel>
+                  <FormLabel className='text-sm-bold'>Password</FormLabel>
                   <FormControl>
                     <div className='relative'>
                       <Input
