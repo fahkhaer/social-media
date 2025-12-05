@@ -1,5 +1,5 @@
 'use client';
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { ToggleGroup, ToggleGroupItem } from '@/src/components/ui/toggle-group';
 import { Icon } from '@iconify/react';
 import { useState } from 'react';
 

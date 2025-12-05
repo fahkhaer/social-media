@@ -1,13 +1,14 @@
 'use client';
 
-import { Textarea } from '@/components/ui/textarea';
+import { Textarea } from '@/src/components/ui/textarea';
 
 import { ArrowLeft, CloudUpload, Trash, Trash2Icon, X } from 'lucide-react';
 import Link from 'next/link';
-import { Button } from '../components/ui/button';
-import { Badge } from '../components/ui/badge';
+
 import { Icon } from '@iconify/react';
-import { Alert, AlertTitle } from '@/components/ui/alert';
+import { Alert, AlertTitle } from '@/src/components/ui/alert';
+import { Badge } from '@/src/components/ui/badge';
+import { Button } from '@/src/components/ui/button';
 
 function AddPost() {
   return (

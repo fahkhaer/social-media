@@ -7,20 +7,20 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
-import { Textarea } from '@/components/ui/textarea';
-import { Input } from '@/components/ui/input';
+} from '@/src/components/ui/form';
+import { Textarea } from '@/src/components/ui/textarea';
+import { Input } from '@/src/components/ui/input';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import z from 'zod';
-
+import { Avatar, AvatarFallback, AvatarImage } from '@radix-ui/react-avatar';
+import { Button } from '@/src/components/ui/button';
 
 const usernameRegex =
   /^(?!.*[_.]{2})[a-zA-Z0-9](?:[a-zA-Z0-9._]{1,18}[a-zA-Z0-9])$/;
-import { Button } from '../components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '../components/ui/avatar';
+
 
 const formSchema = z.object({
   name: z.string().min(2),
@@ -49,7 +49,7 @@ export default function EditProfile() {
   }
 
   return (
-    <section className='mx-auto w-full max-w-[700px] py-10 space-y-10'>
+    <section className='mx-auto w-full max-w-[700px] space-y-10 py-10'>
       {/* Header */}
       <div className='flex items-center gap-4'>
         <Link href={'/admin'}>
@@ -164,7 +164,7 @@ export default function EditProfile() {
                       />
 
                       {/* Character Counter */}
-                      <span className='absolute bottom-2 right-4 text-xs text-muted-foreground'>
+                      <span className='text-muted-foreground absolute right-4 bottom-2 text-xs'>
                         {field.value?.length || 0}/150
                       </span>
                     </div>

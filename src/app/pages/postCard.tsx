@@ -2,8 +2,9 @@ import { Avatar, AvatarImage, AvatarFallback } from '@radix-ui/react-avatar';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
-import { User } from '../components/ui/user';
-import { Insight } from '../components/ui/insight';
+import { User } from '@/src/components/ui/user';
+import { Insight } from '@/src/components/ui/insight';
+
 
 function PostCard() {
   return (

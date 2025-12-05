@@ -1,8 +1,13 @@
 import { AspectRatio } from '@radix-ui/react-aspect-ratio';
-import { User } from '../ui/user';
-import { Badge } from '../ui/badge';
+import { User } from '../../components/ui/user';
+import { Badge } from '../../components/ui/badge';
 import { Icon } from '@iconify/react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/src/components/ui/tabs';
 
 const posts = [
   '/images/images.png',
