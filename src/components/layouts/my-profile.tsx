@@ -65,6 +65,18 @@ function MyProfile() {
             />
             Saved
           </TabsTrigger>
+
+          {/* friends profil only*/}
+
+          {/* <TabsTrigger value='saved'>
+            <Icon
+              icon={'icon-park-outline:like'}
+              width='24'
+              height='24'
+              color='#FDFDFD'
+            />
+            Liked
+          </TabsTrigger> */}
         </TabsList>
 
         <TabsContent value='gallery'>
