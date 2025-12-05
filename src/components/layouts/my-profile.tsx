@@ -1,9 +1,8 @@
 import { AspectRatio } from '@radix-ui/react-aspect-ratio';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@radix-ui/react-tabs';
-import React from 'react';
 import { User } from '../ui/user';
 import { Badge } from '../ui/badge';
 import { Icon } from '@iconify/react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const posts = [
   '/images/images.png',
@@ -57,8 +56,17 @@ function MyProfile() {
             <Icon icon='mingcute:grid-2-fill' width='24' height='24' />
             Gallery
           </TabsTrigger>
-          <TabsTrigger value='saved'>Saved</TabsTrigger>
+          <TabsTrigger value='saved'>
+            <Icon
+              icon={'material-symbols:bookmark-outline-rounded'}
+              width='24'
+              height='24'
+              color='#FDFDFD'
+            />
+            Saved
+          </TabsTrigger>
         </TabsList>
+
         <TabsContent value='gallery'>
           <div className='grid grid-cols-3 gap-1'>
             {posts.map((src, i) => (
