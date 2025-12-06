@@ -1,6 +1,5 @@
 import { AspectRatio } from '@radix-ui/react-aspect-ratio';
-import { User } from '../../components/ui/user';
-import { Badge } from '../../components/ui/badge';
+
 import { Icon } from '@iconify/react';
 import {
   Tabs,
@@ -8,6 +7,8 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/src/components/ui/tabs';
+import { User } from '../../../components/ui/user';
+import { Badge } from '../../../components/ui/badge';
 
 const posts = [
   '/images/images.png',
@@ -19,7 +20,7 @@ const posts = [
 
 function MyProfile() {
   return (
-    <div className='md:w-[812px]'>
+    <div className='custom-container md:w-[812px]'>
       <User
         name='John'
         desc='johndoe'
