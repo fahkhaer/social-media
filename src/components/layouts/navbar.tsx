@@ -10,7 +10,7 @@ import Image from 'next/image';
 
 function Navbar() {
   return (
-    <div className='font-quicksand flex h-16 items-center justify-between border-neutral-900 px-4 py-2 md:px-[120px]'>
+    <div className='font-quicksand flex border-b py-4 mb-10 h-20 items-center justify-between border-neutral-900 md:px-[120px]'>
       <Link href={'/'}>
         <div className='flex h-9 w-fit items-center gap-4'>
           <Image width={30} height={30} src='/icons/logo.png' alt='logo-text' />
