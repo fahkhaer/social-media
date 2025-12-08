@@ -8,7 +8,7 @@ type AuthState = {
 
 const initialState: AuthState = {
   user: null,
-  token: localStorage.getItem('token'),
+  token: null, 
 };
 
 export const authSlice = createSlice({
@@ -20,12 +20,19 @@ export const authSlice = createSlice({
     },
     setToken: (state, action: PayloadAction<string>) => {
       state.token = action.payload;
-      localStorage.setItem('token', action.payload);
+
+      // ⬇️ simpan ke localStorage hanya di client
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('token', action.payload);
+      }
     },
     logout: (state) => {
       state.user = null;
       state.token = null;
-      localStorage.removeItem('token');
+
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem('token');
+      }
     },
   },
 });
