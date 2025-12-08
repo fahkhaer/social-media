@@ -32,9 +32,6 @@ export default function Navbar() {
   const [results, setResults] = useState<SearchUser[]>([]);
   const [loading, setLoading] = useState(false);
 
-  // Dummy notification count (replace dengan API nanti)
-  const [notifications, setNotifications] = useState<number>(3);
-
   useEffect(() => {
     if (!debouncedQuery) {
       setResults([]);
@@ -59,43 +56,54 @@ export default function Navbar() {
   }, [debouncedQuery]);
 
   return (
-    <div className="font-quicksand mb-10 flex h-20 items-center justify-between border-b border-neutral-900 py-4 md:px-[120px]">
+    <div className='font-quicksand mb-10 flex h-20 items-center justify-between border-b border-neutral-900 py-4 md:px-[120px]'>
       {/* Logo */}
       <Link href={'/'}>
-        <div className="flex h-9 w-fit items-center gap-4">
-          <Image width={30} height={30} src="/icons/logo.png" alt="logo-text" />
-          <p className="display-xs-bold">Sociality</p>
+        <div className='flex h-9 w-fit items-center gap-4'>
+          <Image width={30} height={30} src='/icons/logo.png' alt='logo-text' />
+          <p className='display-xs-bold'>Sociality</p>
         </div>
       </Link>
 
       {/* Search bar */}
-      <div className="relative hidden lg:block">
-        <Command className="h-12 justify-center gap-2 rounded-full border border-neutral-900 bg-neutral-950 px-4 py-2 md:min-w-[491px]">
+      <div className='relative hidden lg:block'>
+        <Command className='h-12 justify-center gap-2 rounded-full border border-neutral-900 bg-neutral-950 px-4 py-2 md:min-w-[491px]'>
           <CommandInput
-            className="text-sm text-neutral-600"
-            placeholder="Search"
+            className='text-sm text-neutral-600'
+            placeholder='Search'
             value={query}
             onValueChange={(val: string) => setQuery(val)}
           />
           {results.length > 0 && (
-            <CommandList className="absolute top-full left-0 z-50 mt-1 max-h-64 w-full overflow-auto rounded-md border border-neutral-900 bg-neutral-950 shadow-lg">
-              {loading && <p className="p-2 text-sm text-neutral-400">Loading...</p>}
+            <CommandList className='absolute top-full left-0 z-50 mt-1 max-h-64 w-full overflow-auto rounded-md border border-neutral-900 bg-neutral-950 shadow-lg'>
+              {loading && (
+                <p className='p-2 text-sm text-neutral-400'>Loading...</p>
+              )}
               {!loading &&
                 results.map((u) => (
                   <CommandItem key={u.id}>
-                    <Link href={`/my-profile/${u.username}`} className="flex w-full items-center gap-3">
+                    <Link
+                      href={`/my-profile/${u.username}`}
+                      className='flex w-full items-center gap-3'
+                    >
                       <Avatar>
-                        {u.avatarUrl ? <AvatarImage src={u.avatarUrl} /> : <AvatarFallback>{u.name[0]}</AvatarFallback>}
+                        {u.avatarUrl ? (
+                          <AvatarImage src={u.avatarUrl} />
+                        ) : (
+                          <AvatarFallback>{u.name[0]}</AvatarFallback>
+                        )}
                       </Avatar>
-                      <div className="flex flex-col">
-                        <span className="text-sm-bold">{u.name}</span>
-                        <span className="text-xs text-neutral-400">@{u.username}</span>
+                      <div className='flex flex-col'>
+                        <span className='text-sm-bold'>{u.name}</span>
+                        <span className='text-xs text-neutral-400'>
+                          @{u.username}
+                        </span>
                       </div>
                     </Link>
                   </CommandItem>
                 ))}
               {!loading && results.length === 0 && (
-                <p className="p-2 text-sm text-neutral-400">No users found</p>
+                <p className='p-2 text-sm text-neutral-400'>No users found</p>
               )}
             </CommandList>
           )}
@@ -103,21 +111,26 @@ export default function Navbar() {
       </div>
 
       {/* Right icons: search (mobile) + profile */}
-      <div className="flex items-center gap-6">
-        <Search className="block text-neutral-500 lg:hidden" />
+      <div className='flex items-center gap-6'>
+        <Search className='block text-neutral-500 lg:hidden' />
         {user ? (
-          <Link href={`/my-profile/${user.username}`} className="relative flex items-center gap-2">
-            {/* Badge */}
-            {notifications > 0 && (
-              <Badge className="absolute -top-1 -right-1 size-4 text-xs">{notifications}</Badge>
-            )}
+          <Link
+            href={`/my-profile/${user.username}`}
+            className='relative flex items-center gap-2'
+          >
             <Avatar>
-              {user.avatarUrl ? <AvatarImage src={user.avatarUrl} /> : <AvatarFallback>{user.name[0]}</AvatarFallback>}
+              {user.avatarUrl ? (
+                <AvatarImage src={user.avatarUrl} />
+              ) : (
+                <AvatarFallback>{user.name[0]}</AvatarFallback>
+              )}
             </Avatar>
-            <span className="hidden lg:block text-md-bold">{user.username}</span>
+            <span className='text-md-bold hidden lg:block'>
+              {user.username}
+            </span>
           </Link>
         ) : (
-          <Link href="/login">
+          <Link href='/login'>
             <Avatar>
               <AvatarFallback>U</AvatarFallback>
             </Avatar>
