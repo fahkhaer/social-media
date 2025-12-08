@@ -19,6 +19,7 @@ import TimeAgo from '@/src/utils/timeago';
 import ShowMoreText from '@/src/components/ui/show-more';
 import { getComment } from '@/src/api/feed/comment';
 import { useState } from 'react';
+import { useCreateComment } from '@/src/hooks/useComment';
 
 function DetailPost() {
   const params = useParams();

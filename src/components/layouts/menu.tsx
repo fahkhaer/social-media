@@ -5,7 +5,7 @@ import { Badge } from '../ui/badge';
 import Link from 'next/link';
 
 interface MenuProps {
-  username: string;
+  username?: string;
 }
 
 function Menu({ username }: MenuProps) {
