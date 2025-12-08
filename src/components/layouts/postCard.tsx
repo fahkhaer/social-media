@@ -7,12 +7,28 @@ import { Insight } from '@/src/components/ui/insight';
 import { useQuery } from '@tanstack/react-query';
 import { GetFeed } from '@/src/api/feed/feed';
 import { FeedItem } from '@/src/types/feed';
-import { useLike } from '@/src/api/feed/like';
+import { getLikes, useLike } from '@/src/api/feed/like';
 import TimeAgo from '@/src/utils/timeago';
 import ShowMoreText from '../ui/show-more';
+import { Dialog, DialogContent, DialogTrigger } from '../ui/dialog';
+import Likes from './likes';
+import { token } from '@/src/app/config';
+import { useParams } from 'next/navigation';
 
 function PostCard() {
   const { data, isLoading, isError } = GetFeed();
+  const params = useParams();
+  const postId = Number(params.id ?? 0);
+
+  const {
+    data: likesData,
+    isLoading: likesLoading,
+    isError: likesError,
+  } = getLikes(postId, token);
+
+  if (likesLoading) return <p>Loading likes...</p>;
+  if (likesError) return <p>Failed to load likes</p>;
+  console.log(likesData);
 
   const feeds = data?.items;
   if (isLoading) return <div>Loading...</div>;
@@ -52,14 +68,18 @@ function PostCard() {
           </div>
 
           {/* liked */}
-          {/* <Dialog>
-        <DialogTrigger>
-          <span className='text-sm-bold text-neutral-400'> 1 Liked</span>
-        </DialogTrigger>
-        <DialogContent>
-          <Likes />
-        </DialogContent>
-      </Dialog> */}
+          {item.likeCount > 0 && (
+            <Dialog>
+              <DialogTrigger>
+                <span className='text-sm-bold text-neutral-400'>
+                  {item.likeCount} Liked
+                </span>
+              </DialogTrigger>
+              <DialogContent>
+                <Likes postId={item.id} />
+              </DialogContent>
+            </Dialog>
+          )}
         </div>
       ))}
     </div>
