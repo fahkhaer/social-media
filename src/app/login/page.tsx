@@ -1,4 +1,5 @@
 'use client';
+
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -15,6 +16,10 @@ import { Input } from '@/src/components/ui/input';
 import { Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/src/components/ui/button';
+import { useAppDispatch } from '@/src/redux/store';
+import { useLogin } from '@/src/api/auth';
+import { setUser } from '@/src/redux/slices/authSlice';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   email: z.string().email(),
@@ -23,6 +28,23 @@ const formSchema = z.object({
 type FormValues = z.infer<typeof formSchema>;
 
 function Login() {
+  const loginMutation = useLogin();
+  const router = useRouter();
+
+  const onSubmit = (values: FormValues) => {
+    console.log('📤 Payload:', values);
+
+    loginMutation.mutate(values, {
+      onSuccess: (data) => {
+        console.log('Login success:', data);
+        router.push('/');
+      },
+      onError: (err: any) => {
+        console.error('LOGIN ERROR:', err.response?.data || err.message);
+      },
+    });
+  };
+
   const form = useForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -30,10 +52,6 @@ function Login() {
       password: '',
     },
   });
-
-  function onSubmit(values: FormValues) {
-    console.log(values);
-  }
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -50,7 +68,7 @@ function Login() {
 
       <div className='mx-auto w-full max-w-md space-y-6 rounded-2xl border border-[#181D27] bg-black/20 px-6 py-10 backdrop-blur-2xl'>
         <div className='flex-center gap-[11px]'>
-          <img className='h-9' src='icons/logo.png' alt='Logo-text' />
+          <img className='h-9' src='/icons/logo.png' alt='Logo-text' />
           <span className='display-xs-bold'>Sociality</span>
         </div>
 
@@ -89,7 +107,8 @@ function Login() {
                     <div className='relative'>
                       <Input
                         placeholder='Enter your password'
-                        type='password'
+                        type={showPassword ? 'text' : 'password'}
+                        {...field}
                         {...field}
                         className='pr-10'
                       />

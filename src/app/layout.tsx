@@ -1,6 +1,6 @@
 import localFont from 'next/font/local';
 import './globals.css';
-import Navbar from '../components/layouts/navbar';
+import { Providers } from './provider';
 
 const sfProDisplay = localFont({
   src: [
@@ -41,8 +41,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang='en' className={sfProDisplay.variable}>
-      <Navbar/>
-      <body className='antialiased'>{children}</body>
+      <body className='antialiased'>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

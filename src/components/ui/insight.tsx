@@ -13,9 +13,9 @@ interface InsightProps {
   onComment?: () => void;
   onShare?: () => void;
   onBookmark?: () => void;
-  selectedItems?: string[]; // optional control from outside
-  likedByMe?: boolean; // initial like state
-  bookmarkedByMe?: boolean; // initial bookmark state
+  selectedItems?: string[];
+  likedByMe?: boolean;
+  bookmarkedByMe?: boolean;
 }
 
 export function Insight({
@@ -50,7 +50,7 @@ export function Insight({
       onValueChange={setSelected}
       className='flex w-full justify-between'
     >
-      <div className='flex '>
+      <div className='flex'>
         {/* Like */}
         <ToggleGroupItem
           value='like'

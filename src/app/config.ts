@@ -1,0 +1,3 @@
+export const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+export const token =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTYsInVzZXJuYW1lIjoiZmFmYW4iLCJpYXQiOjE3NjUwOTg2MzEsImV4cCI6MTc2NTcwMzQzMX0.Dm_3dNeUNgx6TvIVCdgXjTibsTPoWxSwBWmTTzaUsNg';

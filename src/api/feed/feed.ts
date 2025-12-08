@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { baseUrl, token } from '@/src/app/config';
+import { FeedItem } from '@/src/types/feed';
 
 export function GetFeed() {
   return useQuery({
@@ -20,6 +21,21 @@ export function GetFeed() {
         );
       }
     },
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: true,
+  });
+}
+
+export function useDetailPost(id: number, token: string) {
+  return useQuery<FeedItem>({
+    queryKey: ['detail', id],
+    queryFn: async () => {
+      const res = await axios.get(`${baseUrl}/api/posts/${id}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      return res.data.data;
+    },
+    enabled: !!id && !!token,
     refetchOnWindowFocus: true,
     refetchOnReconnect: true,
   });
