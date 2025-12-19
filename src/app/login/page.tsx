@@ -20,6 +20,7 @@ import { useAppDispatch } from '@/src/redux/store';
 import { useLogin } from '@/src/api/auth';
 import { setUser } from '@/src/redux/slices/authSlice';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 const formSchema = z.object({
   email: z.string().email(),
@@ -140,7 +141,7 @@ function Login() {
                 </span>{' '}
                 <Button variant='link' className='p-0'>
                   <span className='text-primary-500 text-md-bold'>
-                    Register
+                    <Link href={'/register'}>Register</Link>
                   </span>
                 </Button>{' '}
               </div>
